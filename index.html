@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Продажа недвижимости</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hamburger-menu" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<nav class="side-nav" id="side-nav" style="display:none;">
+    <button class="side-nav-btn" onclick="toggleSection('about-section');toggleMenu()">О нас</button>
+    <button class="side-nav-btn" onclick="toggleSection('contacts-section');toggleMenu()">Контакты</button>
+</nav>
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('side-nav');
+    nav.style.display = (nav.style.display === 'none' || nav.style.display === '') ? 'flex' : 'none';
+}
+function toggleSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+    window.scrollTo({ top: el.offsetTop - 40, behavior: 'smooth' });
+}
+</script>
+<section class="about-section" id="about-section" style="display:none;">
+    <h2>О нас</h2>
+    <div class="about-info">
+        <p><b>Наша компания</b> — команда профессионалов с более чем 10-летним опытом на рынке недвижимости Москвы и области. Мы предлагаем полный спектр услуг: покупка, продажа, аренда квартир, домов, коммерческих помещений, юридическое сопровождение сделок, помощь в оформлении ипотеки и консультации по всем вопросам недвижимости.</p>
+        <ul>
+            <li>Более 500 успешных сделок ежегодно</li>
+            <li>Собственная база эксклюзивных объектов</li>
+            <li>Индивидуальный подход к каждому клиенту</li>
+            <li>Сотрудничество с ведущими банками и застройщиками</li>
+            <li>Гарантия юридической чистоты и прозрачности</li>
+            <li>Профессиональные риелторы и юристы</li>
+            <li>Бесплатная консультация и подбор недвижимости</li>
+            <li>Сопровождение на всех этапах сделки</li>
+            <li>Помощь в переезде и послепродажное обслуживание</li>
+        </ul>
+        <p>Мы ценим доверие наших клиентов и всегда стремимся превзойти ожидания. Обращайтесь — и вы убедитесь в качестве нашего сервиса!</p>
+    </div>
+</section>
+
+<section class="contacts-section" id="contacts-section" style="display:none;">
+    <h2>Контакты</h2>
+    <div class="contacts-info">
+        <p><b>Адрес:</b> г. Москва, ул. Примерная, д. 1</p>
+        <p><b>Телефон:</b> <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+        <p><b>Email:</b> <a href="mailto:info@realty.ru">info@realty.ru</a></p>
+        <p><b>Время работы:</b> Пн–Сб 9:00–20:00</p>
+    </div>
+</section>
+<script>
+function toggleSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+    window.scrollTo({ top: el.offsetTop - 40, behavior: 'smooth' });
+}
+</script>
+
+
+<header class="main-header">
+    <img src="https://info.homsters.kz/data/uploads/Dizajn-bez-nazvaniya-39-2.png" alt="Недвижимость" class="header-img">
+    <div class="header-content">
+        <h1>Продажа недвижимости</h1>
+        <p>Квартиры, дома и коммерческая недвижимость</p>
+        <nav class="main-nav">
+    </div>
+</header>
+
+<section class="properties">
+    <div class="card">
+        <img src="https://1000remontov.ru/wp-content/uploads/2018/04/dom.jpg" alt="Квартира" class="object-img">
+        <h2>Квартира</h2>
+        <ul class="object-info">
+            <li>2 комнаты, 54 м²</li>
+            <li>Современный ремонт</li>
+            <li>Центр города, рядом метро</li>
+            <li>Балкон, 5 этаж из 9</li>
+        </ul>
+        <p>Цена: <span class="price">5 000 000</span> ₽</p>
+        <button onclick="buy('Квартира')">Купить</button>
+        <button onclick="goToPage('Квартира')">Подробнее</button>
+    </div>
+
+    <div class="card">
+        <img src="https://houses.ru/upload/medialibrary/fa9/niko01.jpg" alt="Дом" class="object-img">
+        <h2>Дом</h2>
+        <ul class="object-info">
+            <li>Коттедж, 2 этажа, 180 м²</li>
+            <li>Участок 10 соток</li>
+            <li>Гараж, сад, все коммуникации</li>
+            <li>Тихий район, рядом лес</li>
+        </ul>
+        <p>Цена: <span class="price">9 000 000</span> ₽</p>
+        <button onclick="buy('Дом')">Купить</button>
+        <button onclick="goToPage('Дом')">Подробнее</button>
+    </div>
+
+    <div class="card">
+        <img src="https://habrastorage.org/web/d1f/29c/dc1/d1f29cdc149b40728d275a8658fe914e.jpg" alt="Офис" class="object-img">
+        <h2>Офис</h2>
+        <ul class="object-info">
+            <li>Бизнес-центр класса А</li>
+            <li>Открытая планировка, 120 м²</li>
+            <li>Парковка, круглосуточная охрана</li>
+            <li>Центр города, развитая инфраструктура</li>
+        </ul>
+        <p>Цена: <span class="price">12 000 000</span> ₽</p>
+        <button onclick="buy('Офис')">Купить</button>
+        <button onclick="goToPage('Офис')">Подробнее</button>
+    </div>
+</section>
+
+<section class="cart-section">
+    <h2>Корзина</h2>
+    <div id="cart">
+        <p>Корзина пуста</p>
+    </div>
+</section>
+
+
+
+<button id="support-open-btn" class="support-fab" onclick="openSupportChat()">💬 Поддержка</button>
+<div id="support-chat" class="support-chat-popup" style="display:none;">
+    <div class="support-chat-header">
+        <span>Онлайн поддержка</span>
+        <button onclick="closeSupportChat()" class="support-close">×</button>
+    </div>
+    <div id="support-messages" class="support-messages"></div>
+    <form id="support-form" onsubmit="return sendSupportMessage()">
+        <input type="text" id="support-input" placeholder="Ваш вопрос..." required autocomplete="off">
+        <button type="submit">Отправить</button>
+    </form>
+    <p class="support-note">Поддержка работает на базе искусственного интеллекта</p>
+</div>
+
+<footer>
+    <p id="result">Выберите объект недвижимости</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
